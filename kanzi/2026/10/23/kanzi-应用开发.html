@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="description" content="xxxxxx">
+        <link rel="stylesheet" href="/assets/fonts/iconfont.css"/>
+        <link rel="shortcut icon" type="image/svg+xml" href="/assets/image/favicon.ico" />
+        <!-- Begin Jekyll SEO tag v2.9.1 -->
+<title>kanzi 应用开发 | Devil’s blog</title>
+<meta name="generator" content="Jekyll v4.4.1" />
+<meta property="og:title" content="kanzi 应用开发" />
+<meta name="author" content="Devil" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="xxxxxx" />
+<meta name="twitter:description" property="og:description" content="xxxxxx" />
+<link rel="canonical" href="https://xdevil.top/kanzi/2026/10/23/kanzi-%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91.html" />
+<meta property="og:url" content="https://xdevil.top/kanzi/2026/10/23/kanzi-%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91.html" />
+<meta property="og:site_name" content="Devil’s blog" />
+<meta property="og:image" content="https://xdevil.top/assets/image/88.jpeg" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2026-10-23T00:00:00+00:00" />
+<meta property="article:modified_time" content="2026-10-23T00:00:00+00:00" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://xdevil.top/assets/image/88.jpeg" />
+<meta name="twitter:title" content="kanzi 应用开发" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Devil"},"dateModified":"2026-10-23T00:00:00+00:00","datePublished":"2026-10-23T00:00:00+00:00","description":"xxxxxx","headline":"kanzi 应用开发","image":"https://xdevil.top/assets/image/88.jpeg","mainEntityOfPage":{"@type":"WebPage","@id":"https://xdevil.top/kanzi/2026/10/23/kanzi-%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91.html"},"url":"https://xdevil.top/kanzi/2026/10/23/kanzi-%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91.html"}</script>
+<!-- End Jekyll SEO tag -->
+
+    </head>
+    <body>
+        <style>
+            html, body { width: 100%; height: 100%; padding: 0; margin: 0;}
+            img { width: 100%; }
+            a { text-decoration: none; cursor: pointer; color: black; }
+            a:hover { color: #2d9ebd; transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease, opacity 0.2s ease }
+            .wh100 { width: 100vw; height: 100vh; }
+            .fontsz36 { font-size: 36px !important; }
+            .fontsz28 { font-size: 28px !important; }
+            .fontsz24 { font-size: 24px !important; }
+            .fontsz20 { font-size: 20px !important; }
+            .fontsz16 { font-size: 16px !important; }
+            .color-white { color: white; }
+            .font-bold { font-weight: bold; }
+
+            p, li {
+                line-height: 1.6;
+            }
+
+            li {
+                margin-bottom: 10px;
+            }
+        </style>
+    
+        <div id="header">
+    <div class="fontsz36 font-bold"> kanzi 应用开发 </div>
+</div>
+
+<div id="article">
+<div id="copyright">
+    <div><b>版权声明：</b> 码字不易，尊重版权，转载请注明出处！</div>
+    <div><b>免责声明：</b> 本文部分信息搜集自互联网，如若侵犯了您的相关权益，请告知，本站将立刻处理。</div>
+</div>
+
+
+<style>
+#copyright {
+    border-left: 5px solid #87CEFA;
+    background-color: #f7f7fc;
+    padding: 15px 18px 3px;
+    margin-top: 25px;
+    margin-bottom: 10px;
+}
+
+#copyright div {
+    margin-bottom: 12px;
+}
+</style><h1 id="kanzi-工程创建">kanzi 工程创建</h1>
+<p>使用 kanzi 3.9.0 创建 kanzi 工程，无论是带插件的还是不带插件的都会自动生成数据源插件！！！！</p>
+
+<p>先在 kanzi stdio 中导出 kzb，自动存储到 Application/bin 目录下，创建一个 文本节点</p>
+
+<p>进入 Application 目录，运行 generate_cmake_vs2017_solution.bat，即可生成 s 解决方案</p>
+
+<p>vs 打开解决方案，设置 xxx_execute 为启动项目，点击运行，即可看到显示效果</p>
+
+<h1 id="qnx-交叉编译">QNX 交叉编译</h1>
+
+<p>CMakelists.txt</p>
+<div class="language-cmake highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nb">cmake_minimum_required</span><span class="p">(</span>VERSION 4.4<span class="p">)</span>
+<span class="nb">project</span><span class="p">(</span>hud_test<span class="p">)</span>
+
+<span class="nb">set</span><span class="p">(</span>CMAKE_CXX_STANDARD 14<span class="p">)</span>
+<span class="nb">set</span><span class="p">(</span>CMAKE_CXX_STANDARD_REQUIRED ON<span class="p">)</span>
+<span class="nb">set</span><span class="p">(</span>CMAKE_CXX_EXTENSIONS ON<span class="p">)</span>
+
+<span class="c1"># 调试构建: 保留调试信息, 降低优化, 便于在目标机上用 nto-gdb 抓堆损坏调用栈.</span>
+<span class="c1"># 切回正式版时把 CMAKE_BUILD_TYPE 设为 Release 即可.</span>
+<span class="nb">if</span><span class="p">(</span>CMAKE_BUILD_TYPE STREQUAL <span class="s2">"Debug"</span> OR CMAKE_BUILD_TYPE STREQUAL <span class="s2">"RelWithDebInfo"</span><span class="p">)</span>
+    <span class="nb">add_compile_options</span><span class="p">(</span>-g3 -O0<span class="p">)</span>
+<span class="nb">endif</span><span class="p">()</span>
+
+<span class="nb">add_definitions</span><span class="p">(</span>
+        -DQNX
+        -DQNX_SCREEN
+        -DKANZI_FEATURE_3D
+        -DKZ_RUNTIME_GRAPHICS_BACKEND=1
+        -DKZ_DLOAD_GL_SYMBOLS=12
+        -DKZ_SUPPORT_GRAPHICS_API_OPENGL=1
+        -DKZ_SUPPORT_GRAPHICS_API_GLES=1
+        -DKZ_SUPPORT_GRAPHICS_CONTEXT_API_WGL=1
+        -DKZ_SUPPORT_GRAPHICS_CONTEXT_API_EGL=1
+        -DKZ_DLOAD_GLES_SYMBOLS=32
+        -DKZ_DLOAD_EGL_SYMBOLS=1
+        -D_CRT_SECURE_NO_WARNINGS
+        -DKZ_INLINE=inline
+        <span class="c1">#-D _GLIBCXX_USE_CXX11_ABI=0</span>
+        -DWSEGL
+<span class="p">)</span>
+
+<span class="nb">include_directories</span><span class="p">(</span><span class="si">${</span><span class="nv">CMAKE_CURRENT_SOURCE_DIR</span><span class="si">}</span><span class="p">)</span>
+
+
+<span class="nb">add_executable</span><span class="p">(</span><span class="si">${</span><span class="nv">PROJECT_NAME</span><span class="si">}</span> main.cpp<span class="p">)</span>
+
+<span class="c1"># Kanzi qnx710_screen_aarch64_cxx 包是用 LLVM libc++ 编译的 (符号在 std::__1::* 命名空间).</span>
+<span class="c1"># QNX ntoaarch64-g++ 默认链接 -lc++, 正好匹配, 不需要 -stdlib= 参数.</span>
+<span class="c1"># 注意: 如果换回 qnx700_screen_aarch64 (libstdc++) 包, 必须恢复</span>
+<span class="c1">#   target_compile_options(... -stdlib=libstdc++)</span>
+<span class="c1">#   target_link_options(... -stdlib=libstdc++)</span>
+<span class="c1"># 否则会出 std::__cxx11::* undefined.</span>
+
+<span class="nb">target_include_directories</span><span class="p">(</span><span class="si">${</span><span class="nv">PROJECT_NAME</span><span class="si">}</span> PUBLIC
+        <span class="si">${</span><span class="nv">KANZIDIR</span><span class="si">}</span>/Engine/libraries/common/boost/include
+        <span class="si">${</span><span class="nv">KANZIDIR</span><span class="si">}</span>/Engine/include
+<span class="p">)</span>
+
+<span class="nb">target_link_directories</span><span class="p">(</span><span class="si">${</span><span class="nv">PROJECT_NAME</span><span class="si">}</span> PUBLIC
+        <span class="c1"># ${KANZIDIR}/Engine/lib/qnx700_screen_aarch64/ES3_Release/</span>
+        <span class="c1"># ${KANZIDIR}/Engine/libraries/platforms/qnx700-aarch64-gpp/icu/lib</span>
+        <span class="c1"># ${KANZIDIR}/Engine/libraries/platforms/qnx700-aarch64-gpp/libunibreak/lib</span>
+        <span class="c1"># ${KANZIDIR}/Engine/libraries/platforms/qnx700-aarch64-gpp/harfbuzz/lib</span>
+        <span class="c1"># ${KANZIDIR}/Engine/libraries/platforms/qnx700-aarch64-gpp/libpng/lib</span>
+        <span class="c1"># ${KANZIDIR}/Engine/libraries/platforms/qnx700-aarch64-gpp/libjpeg/lib</span>
+        <span class="c1"># ${KANZIDIR}/Engine/libraries/platforms/qnx700-aarch64-gpp/freetype/lib</span>
+        <span class="c1"># ${KANZIDIR}/Engine/libraries/platforms/qnx700-aarch64-gpp/zlib/lib</span>
+
+        <span class="si">${</span><span class="nv">KANZIDIR</span><span class="si">}</span>/Engine/lib/qnx710_screen_aarch64_cxx/ES3_Release
+        <span class="si">${</span><span class="nv">KANZIDIR</span><span class="si">}</span>/Engine/libraries/platforms/qnx710-aarch64-cxx/icu/lib
+        <span class="si">${</span><span class="nv">KANZIDIR</span><span class="si">}</span>/Engine/libraries/platforms/qnx710-aarch64-cxx/libunibreak/lib
+        <span class="si">${</span><span class="nv">KANZIDIR</span><span class="si">}</span>/Engine/libraries/platforms/qnx710-aarch64-cxx/harfbuzz/lib
+        <span class="si">${</span><span class="nv">KANZIDIR</span><span class="si">}</span>/Engine/libraries/platforms/qnx710-aarch64-cxx/libpng/lib
+        <span class="si">${</span><span class="nv">KANZIDIR</span><span class="si">}</span>/Engine/libraries/platforms/qnx710-aarch64-cxx/libjpeg/lib
+        <span class="si">${</span><span class="nv">KANZIDIR</span><span class="si">}</span>/Engine/libraries/platforms/qnx710-aarch64-cxx/freetype/lib
+        <span class="si">${</span><span class="nv">KANZIDIR</span><span class="si">}</span>/Engine/libraries/platforms/qnx710-aarch64-cxx/zlib/lib
+<span class="p">)</span>
+
+<span class="c1"># 注意，此处需要有顺序，否则会导致链接失败</span>
+<span class="nb">target_link_libraries</span><span class="p">(</span><span class="si">${</span><span class="nv">PROJECT_NAME</span><span class="si">}</span> PUBLIC
+        kzfreetypeplugin
+        kzappfw
+        kzui
+        kzcoreui
+        kzcore
+        screen
+        sicuuc
+        sicudata
+        unibreak
+        harfbuzz
+        png
+        jpeg
+        freetype
+        GLESv2
+        EGL
+        slog2
+        z
+<span class="p">)</span>
+</code></pre></div></div>
+
+<p>main.cpp</p>
+<div class="language-cpp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">// Use kanzi.hpp only when you are learning to develop Kanzi applications.</span>
+<span class="c1">// To improve compilation time in production projects, include only the header files of the Kanzi functionality you are using.</span>
+<span class="cp">#include</span> <span class="cpf">&lt;kanzi/kanzi.hpp&gt;</span><span class="cp">
+#include</span> <span class="cpf">&lt;kanzi/plugins/freetype/freetype_plugin.hpp&gt;</span><span class="cp">
+</span>
+<span class="cp">#if !defined(ANDROID) &amp;&amp; !defined(KANZI_API_IMPORT)
+</span><span class="c1">// #include &lt;kanzitest_module.hpp&gt;</span>
+
+<span class="cp">#if defined(KANZI_TEST_CODE_BEHIND_API)
+#include</span> <span class="cpf">&lt;kanzi_test_code_behind_module.hpp&gt;</span><span class="cp">
+#endif
+</span>
+<span class="cp">#endif
+</span>
+<span class="k">using</span> <span class="k">namespace</span> <span class="n">kanzi</span><span class="p">;</span>
+
+<span class="c1">// Application class.</span>
+<span class="c1">// Implements application logic.</span>
+<span class="k">class</span> <span class="nc">KanziTestApplication</span> <span class="o">:</span> <span class="k">public</span> <span class="n">ExampleApplication</span>
+<span class="p">{</span>
+<span class="nl">protected:</span>
+
+    <span class="c1">// Configures application.</span>
+    <span class="kt">void</span> <span class="n">onConfigure</span><span class="p">(</span><span class="n">ApplicationProperties</span><span class="o">&amp;</span> <span class="n">configuration</span><span class="p">)</span> <span class="k">override</span>
+    <span class="p">{</span>
+        <span class="n">configuration</span><span class="p">.</span><span class="n">binaryName</span> <span class="o">=</span> <span class="s">"kanzi_test.kzb.cfg"</span><span class="p">;</span>
+
+        <span class="n">configuration</span><span class="p">.</span><span class="n">defaultWindowProperties</span><span class="p">.</span><span class="n">groupName</span>   <span class="o">=</span> <span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="p">(</span><span class="s">"ARCyber1"</span><span class="p">);</span>
+    <span class="p">}</span>
+
+    <span class="c1">// Initializes application after project has been loaded.</span>
+    <span class="kt">void</span> <span class="nf">onProjectLoaded</span><span class="p">()</span> <span class="k">override</span>
+    <span class="p">{</span>
+        <span class="c1">// Code to run after the .KZB has been loaded.</span>
+    <span class="p">}</span>
+
+    <span class="kt">void</span> <span class="n">registerMetadataOverride</span><span class="p">(</span><span class="n">ObjectFactory</span><span class="o">&amp;</span> <span class="n">factory</span><span class="p">)</span> <span class="k">override</span>
+    <span class="p">{</span>
+        <span class="n">ExampleApplication</span><span class="o">::</span><span class="n">registerMetadataOverride</span><span class="p">(</span><span class="n">factory</span><span class="p">);</span>
+
+<span class="cp">#if !defined(ANDROID) &amp;&amp; !defined(KANZI_API_IMPORT)
+</span>        <span class="n">Domain</span><span class="o">*</span> <span class="n">domain</span> <span class="o">=</span> <span class="n">getDomain</span><span class="p">();</span>
+        <span class="c1">// KanziTestModule::registerModule(domain);</span>
+        <span class="n">FreeTypeFontEnginePlugin</span><span class="o">::</span><span class="n">registerModule</span><span class="p">(</span><span class="n">getDomain</span><span class="p">());</span>
+
+<span class="cp">#if defined(KANZI_TEST_CODE_BEHIND_API)
+</span>        <span class="n">KanziTestCodeBehindModule</span><span class="o">::</span><span class="n">registerModule</span><span class="p">(</span><span class="n">domain</span><span class="p">);</span>
+<span class="cp">#endif
+</span>
+<span class="cp">#endif
+</span>    <span class="p">}</span>
+<span class="p">};</span>
+
+
+<span class="c1">// Creates application instance. Called by framework.</span>
+<span class="n">Application</span><span class="o">*</span> <span class="nf">createApplication</span><span class="p">()</span>
+<span class="p">{</span>
+    <span class="k">return</span> <span class="k">new</span> <span class="n">KanziTestApplication</span><span class="p">();</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<p>kanzi_test.kzb.cfg: 跟可执行程序在同一目录即可识别到</p>
+<pre><code class="language-txt">kanzi_test.kzb
+</code></pre>
+
+<p>kanzi_test.kzb: 跟可执行程序在同一目录即可识别到。kanzi stdio 必须删除掉插件再导出！！！！！否则，相当于交叉编译时没有插件，但 kzb 中有插件，运行时会 coredump!!!!!</p>
+
+<p>application.cfg: 跟可执行程序在同一目录即可识别到</p>
+<pre><code class="language-txt">WindowWidth = 800
+WindowHeight = 480
+GraphicsBackend = "opengl"
+FontEngine = "freetype"
+SurfaceBitsRed = 8
+SurfaceBitsGreen = 8
+SurfaceBitsBlue = 8
+SurfaceBitsAlpha = 8
+SurfaceColorSpace = "srgb"
+DefaultDisplayIndex = 0
+PerformanceInfoLevel = 0
+ApplicationIdleState = 0
+MaximumFPS = 30
+</code></pre>
+<div id="giscus">
+    <script src="https://giscus.app/client.js"
+        data-repo="portgas-d-asce/portgas-d-asce.github.io"
+        data-repo-id="R_kgDOOM_gVw"
+        data-category-id="DIC_kwDOOM_gV84Coe-m"
+        data-mapping="title"
+        data-strict="0"
+        data-reactions-enabled="1"
+        data-emit-metadata="0"
+        data-input-position="top"
+        data-theme="light"
+        data-lang="zh-CN"
+        data-loading="lazy"
+        crossorigin="anonymous"
+        async>
+    </script>
+</div>
+
+<style>
+#giscus {
+    padding: 50px 0;
+}
+</style></div><div id="footer">
+    <a class="iconfont icon-github" href="https://github.com/Portgas-D-Asce"></a>
+    <div class="fontsz24"></div>
+    <div class="fontsz24"> Copyright &copy; Devil </div>
+</div>
+
+<style>
+#footer {
+    z-index: 998;
+    height: 100px;
+    padding: 42px 0px 5px 0px;
+    background-color: #eee;
+    text-align: center;
+}
+</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.5.1/build/styles/github.min.css"/>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.7.0/highlight.min.js"></script>
+<script>hljs.highlightAll();</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body);">
+</script>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        renderMathInElement(document.body, {
+        delimiters: [
+                {left: "$$", right: "$$", display: true},    // 块级公式
+                {left: "$", right: "$", display: false},     // 行内公式
+                {left: "\\(", right: "\\)", display: false}, // 行内公式
+                {left: "\\[", right: "\\]", display: true}   // 块级公式
+            ],
+            throwOnError: false
+        });
+    });
+</script>
+
+<style>
+#header {
+    height: 35.8vh;
+    padding-top: 26vh;
+    background-size: 100vw;
+    background: url(/assets/image/article.jpg) no-repeat right top;
+    margin: 0 auto;
+    text-align: center;
+    color: white;
+    overflow: hidden;
+}
+
+.hljs {
+    line-height: 1.8em;
+    font-family: Consolas, Monaco, monospace;
+    tab-size: 4;
+    background-color: rgb(250, 250, 250);
+    font-size: 13px;
+}
+
+/* 手机设备 (通常 < 768px) */
+@media (max-width: 767px) {
+    #article {
+        margin: 0 auto;
+        width: 94vw;
+    }
+}
+
+/* 平板设备 (通常 768px - 1024px) */
+@media (min-width: 768px) and (max-width: 1024px) {
+    #article {
+        margin: 0 auto;
+        width: 61.8vw;
+    }
+}
+
+/* 电脑设备 (通常 > 1024px) */
+@media (min-width: 1025px) {
+    #article {
+        margin: 0 auto;
+        width: 61.8vw;
+    }
+}
+
+#article {
+    counter-reset: h1
+}
+
+h1 {
+    counter-reset: h2
+}
+
+h2 {
+    counter-reset: h3
+}
+
+h3 {
+    counter-reset: h4
+}
+
+h4 {
+    counter-reset: h5
+}
+
+h5 {
+    counter-reset: h6
+}
+
+/** put counter result into headings */
+#article h1:before {
+    counter-increment: h1;
+    content: counter(h1) " "
+}
+
+#article h2:before {
+    counter-increment: h2;
+    content: counter(h1) "." counter(h2) " "
+}
+
+#article h3:before,
+h3:before /** override the default style for focused headings */ {
+    counter-increment: h3;
+    content: counter(h1) "." counter(h2) "." counter(h3) " "
+}
+
+#article h4:before,
+h4:before {
+    counter-increment: h4;
+    content: counter(h1) "." counter(h2) "." counter(h3) "." counter(h4) " "
+}
+
+#article h5:before,
+h5:before {
+    counter-increment: h5;
+    content: counter(h1) "." counter(h2) "." counter(h3) "." counter(h4) "." counter(h5) " "
+}
+
+#article h6:before,
+h6:before {
+    counter-increment: h6;
+    content: counter(h1) "." counter(h2) "." counter(h3) "." counter(h4) "." counter(h5) "." counter(h6) " "
+}
+
+/** override the default style for focused headings */
+#article>h3:before,
+#article>h4:before,
+#article>h5:before,
+#article>h6:before,
+h3:before,
+h4:before,
+h5:before,
+h6:before {
+    color: inherit;
+    border: inherit;
+    border-radius: inherit;
+    position: inherit;
+    left:initial;
+    float: none;
+    top:initial;
+    font-size: inherit;
+    padding-left: inherit;
+    padding-right: inherit;
+    vertical-align: inherit;
+    font-weight: inherit;
+    line-height: inherit;
+}
+
+#article .katex-display {
+    overflow-y: visible;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+</style>
+<div id="music">
+    <meting-js server="tencent" type="playlist" id="7679023489" order="random" volume="0.2"></meting-js>
+</div>
+
+<!--<link rel="stylesheet" href='https://cdn.jsdelivr.net/npm/aplayer/dist/APlayer.min.css' />
+<script src="https://cdn.jsdelivr.net/npm/aplayer/dist/APlayer.min.js"></script>-->
+<link rel="stylesheet" href="/assets/css/APlayer.min.css" />
+<script src="/assets/css/APlayer.min.js"></script>
+
+<script>
+    var meting_api = 'https://meting.xdevil.top/api?server=:server&type=:type&id=:id&auth=:auth&r=:r';
+</script>
+<!--老版本包不能用了，要用新包
+<script src="https://unpkg.com/@xizeyoupan/meting@latest/dist/Meting.min.js"></script>
+-->
+<script src="/assets/css/Meting.min.js"></script>
+
+<style>
+#music {
+    display: none;
+    position: fixed;
+    bottom: 0px;
+    z-index: 999;
+    width: 100%;
+}
+</style><script>
+    document.addEventListener('keydown', function(event) {
+        if (event.key === 'm') {
+            const music = document.getElementById('music');
+            if(music.style.display !== 'block') {
+                music.style.display = 'block';
+            } else {
+                music.style.display = 'none';
+            }
+        } else if (event.key === 'a') {
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        } else if (event.key === 'v') {
+            window.scrollTo({top: document.body.scrollHeight , behavior: 'smooth'});
+        } else if(event.key=== 'h') {
+            window.location.href = "/";
+        } else if(event.key === 'c') {
+            window.location.href = "/categories.html";
+        } else if(event.key === 't') {
+            window.location.href = "/tags.html";
+        } else if(event.key === 'p') {
+            window.history.back();  // 后退
+        } else if(event.key === 'n') {
+            window.history.forward();
+        }
+    });
+</script>
+</body>
+</html>
