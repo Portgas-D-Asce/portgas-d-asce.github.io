@@ -78,7 +78,7 @@
     margin-bottom: 12px;
 }
 </style><h1 id="kanzi-工程创建">kanzi 工程创建</h1>
-<p>使用 kanzi 3.9.0 创建 kanzi 工程，无论是带插件的还是不带插件的都会自动生成数据源插件！！！！</p>
+<p>使用 kanzi 3.9.0 创建 kanzi 工程，需要不带数据源及其它插件！！！！</p>
 
 <p>先在 kanzi stdio 中导出 kzb，自动存储到 Application/bin 目录下，创建一个 文本节点</p>
 
@@ -124,13 +124,6 @@
 
 
 <span class="nb">add_executable</span><span class="p">(</span><span class="si">${</span><span class="nv">PROJECT_NAME</span><span class="si">}</span> main.cpp<span class="p">)</span>
-
-<span class="c1"># Kanzi qnx710_screen_aarch64_cxx 包是用 LLVM libc++ 编译的 (符号在 std::__1::* 命名空间).</span>
-<span class="c1"># QNX ntoaarch64-g++ 默认链接 -lc++, 正好匹配, 不需要 -stdlib= 参数.</span>
-<span class="c1"># 注意: 如果换回 qnx700_screen_aarch64 (libstdc++) 包, 必须恢复</span>
-<span class="c1">#   target_compile_options(... -stdlib=libstdc++)</span>
-<span class="c1">#   target_link_options(... -stdlib=libstdc++)</span>
-<span class="c1"># 否则会出 std::__cxx11::* undefined.</span>
 
 <span class="nb">target_include_directories</span><span class="p">(</span><span class="si">${</span><span class="nv">PROJECT_NAME</span><span class="si">}</span> PUBLIC
         <span class="si">${</span><span class="nv">KANZIDIR</span><span class="si">}</span>/Engine/libraries/common/boost/include
@@ -262,6 +255,53 @@ PerformanceInfoLevel = 0
 ApplicationIdleState = 0
 MaximumFPS = 30
 </code></pre>
+
+<h1 id="继承-application-vs-exampleapplication">继承 Application vs ExampleApplication</h1>
+
+<p>继承 Application 需要手动注册很多东西，而且容易漏</p>
+<div class="language-cpp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kt">void</span> <span class="nf">registerMetadataOverride</span><span class="p">(</span><span class="n">ObjectFactory</span><span class="o">&amp;</span> <span class="n">factory</span><span class="p">)</span> <span class="k">override</span>
+    <span class="p">{</span>
+        <span class="c1">// 空函数，有没有都无所谓</span>
+        <span class="n">Application</span><span class="o">::</span><span class="n">registerMetadataOverride</span><span class="p">(</span><span class="n">factory</span><span class="p">);</span>
+        <span class="n">Domain</span><span class="o">*</span> <span class="n">domain</span> <span class="o">=</span> <span class="n">getDomain</span><span class="p">();</span>
+        <span class="c1">// UI 组件（Button/Text/Image...）</span>
+        <span class="n">KanziComponentsModule</span><span class="o">::</span><span class="n">registerModule</span><span class="p">(</span><span class="n">domain</span><span class="p">);</span>
+        <span class="c1">// FreeType 字体</span>
+        <span class="n">FreeTypeFontEnginePlugin</span><span class="o">::</span><span class="n">registerModule</span><span class="p">(</span><span class="n">domain</span><span class="p">);</span>
+        <span class="c1">// Itype 字体（如果启用）</span>
+        <span class="c1">// ItypeFontEnginePlugin::registerModule(getDomain());</span>
+
+<span class="cp">#if !defined(ANDROID) &amp;&amp; !defined(KANZI_API_IMPORT)
+</span>        <span class="c1">// KanziTestModule::registerModule(domain);</span>
+<span class="cp">#if defined(KANZI_TEST_CODE_BEHIND_API)
+</span>        <span class="n">KanziTestCodeBehindModule</span><span class="o">::</span><span class="n">registerModule</span><span class="p">(</span><span class="n">domain</span><span class="p">);</span>
+<span class="cp">#endif
+</span>
+<span class="cp">#endif
+</span>    <span class="p">}</span>
+<span class="p">};</span>
+</code></pre></div></div>
+<p>所以还是直接继承 ExampleApplication 就好了</p>
+<div class="language-cpp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">// 需要添加编译参数 -DKZ_FREETYPE_FONT_ENGINE_LINKED，否则需要手动注册 freetype</span>
+<span class="kt">void</span> <span class="nf">registerMetadataOverride</span><span class="p">(</span><span class="n">ObjectFactory</span><span class="o">&amp;</span> <span class="n">factory</span><span class="p">)</span> <span class="k">override</span>
+    <span class="p">{</span>
+        <span class="n">ExampleApplication</span><span class="o">::</span><span class="n">registerMetadataOverride</span><span class="p">(</span><span class="n">factory</span><span class="p">);</span>
+<span class="cp">#if !defined(ANDROID) &amp;&amp; !defined(KANZI_API_IMPORT)
+</span>        <span class="n">Domain</span><span class="o">*</span> <span class="n">domain</span> <span class="o">=</span> <span class="n">getDomain</span><span class="p">();</span>
+        <span class="c1">// KanziTestModule::registerModule(domain);</span>
+<span class="cp">#if defined(KANZI_TEST_CODE_BEHIND_API)
+</span>        <span class="n">KanziTestCodeBehindModule</span><span class="o">::</span><span class="n">registerModule</span><span class="p">(</span><span class="n">domain</span><span class="p">);</span>
+<span class="cp">#endif
+</span>
+<span class="cp">#endif
+</span>    <span class="p">}</span>
+</code></pre></div></div>
+
+<h1 id="问题">问题</h1>
+<p>1、kzb 中包含数据源/其它插件，会导致 demo 工程 coredump，在 kanzi stdio 中先删除插件，再导出 kzb</p>
+
+<p>2、继承 Application 时，漏注册某些东西也会导致 coredump，直接继承 ExampleApplication 就好了</p>
+
 <div id="giscus">
     <script src="https://giscus.app/client.js"
         data-repo="portgas-d-asce/portgas-d-asce.github.io"
